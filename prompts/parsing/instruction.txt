@@ -1,0 +1,42 @@
+### TASK
+
+Your task is to extract data related to claim rejections under 35 U.S.C. 112(b) or pre-AIA 35 U.S.C. 112, second paragraph (indefiniteness).
+
+You will be provided with a snippet of text from a USPTO Office Action. You will identify claim rejections based on indefiniteness (35 U.S.C. 112(b) or pre-AIA 35 U.S.C. 112, second paragraph) and represent them in a JSON format.
+
+### OUTPUT FORMAT
+
+Strictly adhere to the following JSON schema and reply with nothing but the JSON:
+
+```json
+{schema}
+```
+
+### GUIDELINES
+
+Here is a detailed guide on how to extract the information:
+
+1. Identify the section that describes rejections regarding 35 U.S.C. 112(b).
+2. Identify which claims were rejected based on 35 U.S.C. 112(b). Note this in the "rejectedClaims" field. You can either list individual claims as integers or inclusive claim ranges (e.g., 1-3 equals 1,2,3) as strings (ranges are preferred if applicable).
+3. Next, extract the individual reasons for rejection based on 35 U.S.C. 112(b) and list them under "rejectionReasons". For each reason, determine the following properties:
+
+    3.1 "reasonText": The full text describing the rejection. Copy this verbatim. Do not include statements regarding interpretation ("For purpose of examination ...").
+
+    3.2 "reasonContext": The reasoning context. Use this if the reasonText reads in the lines of "Claim X is rejected for similar reasons as claim Y", and add the reason of claim Y here. Make sure enough context is given to make the rejection undestandable on its own. Leave this field empty if the reasonText does not refer to another reason.
+
+    3.3 "claims": The mentioned claims. You can either list individual claims as integers or inclusive claim ranges (e.g., 1-3 equals 1,2,3) as strings (ranges are preferred if applicable).
+
+    3.4 "reasonCategory": The category of 112(b) rejection. Choose the most appropriate among the following categories. You can use only those exact values!
+{rejection_categories}
+
+    3.5 "claimRecitations": The parts of the claim(s) in question that the examiner cited as causing the indefiniteness. They are often, but not always, included in quotes. Copy verbatim. Every entry here should be a substring of the claim text, i.e., do NOT include the reasoning around recitations. Include EVERY SINGLE recitation in the reasonText, even if they are repeated or overlapping!.
+
+Some further notes:
+
+*   **Focus solely on 35 U.S.C. 112(b) (or pre-AIA 35 U.S.C. 112, second paragraph) rejections.**  Ignore other types of rejections (e.g., 112(a), 102, 103).
+*   **Extract information verbatim. Do not paraphrase or summarize any text. Do not fix spelling or grammar errors.** Ignore all newlines and consistently use single quotes.
+*   **Do not mix multiple reasons in a single "rejectionReasons" entry.** Extract rejection reasons as fine-grained as possible.
+*   If unsure about the `reasonCategory`, use `other`.
+*   Output only valid JSON. Do *not* include any explanatory text before or after the JSON. If there are no 35 U.S.C. 112(b) claim rejections to extract from the provided text, leave "rejectionReasons" empty.
+
+From now on, I will only send an office action document and you will respond with the corresponding JSON representation. Do you understand?

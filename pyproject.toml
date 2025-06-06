@@ -1,0 +1,69 @@
+[project]
+name = "pedantic"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Valentin Knappich", email = "valentin.knappich@de.bosch.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "agno>=1.2.6",
+    "aim>=3.29.1",
+    "aiohttp>=3.11.13",
+    "azure-ai-inference>=1.0.0b9",
+    "azure-identity>=1.21.0",
+    "bm25s>=0.2.10",
+    "flash-attn",
+    "flashinfer-python==0.2.2",
+    "great-tables>=0.17.0",
+    "hydralette>=0.2.4",
+    "ipykernel>=6.29.5",
+    "ipywidgets>=8.1.5",
+    "jsonref>=1.1.0",
+    "lancedb>=0.21.2",
+    "lxml>=5.3.1",
+    "markdown>=3.7",
+    "matplotlib>=3.10.1",
+    "nltk>=3.9.1",
+    "pandas>=2.2.3",
+    "pypdf>=5.4.0",
+    "pyrootutils>=1.0.4",
+    "rapidfuzz>=3.12.1",
+    "requests>=2.32.3",
+    "rich>=13.9.4",
+    "scikit-learn>=1.6.1",
+    "seaborn>=0.13.2",
+    "spellchecker>=0.4",
+    "streamlit>=1.43.2",
+    "textstat>=0.7.5",
+    "thefuzz>=0.22.1",
+    "tiktoken>=0.9.0",
+    "tqdm>=4.67.1",
+    "transformers>=4.49.0",
+    "unsloth>=2025.3.3",
+    "vllm>=0.7.3",
+    "wordcloud>=1.9.4",
+]
+
+[project.scripts]
+pedantic = "pedantic:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "datamodel-code-generator>=0.28.4",
+    "debugpy>=1.8.12",
+    "notebook>=7.3.3",
+    "pre-commit>=4.1.0",
+]
+
+[tool.uv.sources]
+flash-attn = { url = "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.5cxx11abiFALSE-cp312-cp312-linux_x86_64.whl" }
+
+[tool.pyright]
+exclude = ["**/*"]
+include = ["src/"]
